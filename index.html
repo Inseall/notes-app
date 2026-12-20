@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои заметки</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="notes.js">
+  </script>
+  <script defer src="app.js">
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Мои заметки</h1>
+    <button id="new" class="primary">Добавить заметку</button>
+  </header>
+  <main>
+    <div class="toolbar">
+      <label>Поиск<input id="search" type="search" placeholder="Поиск по заметкам">
+      </label>
+      <label>Категория<select id="filter">
+          <option value="">Все категории</option>
+        </select>
+      </label>
+      <label>Статус<select id="byStatus">
+          <option value="">Все статусы</option>
+          <option>Запланирована</option>
+          <option>В работе</option>
+          <option>Завершена</option>
+        </select>
+      </label>
+      <label>Приоритет<select id="byPriority">
+          <option value="">Все приоритеты</option>
+          <option>Средний</option>
+          <option>Высокий</option>
+          <option>Низкий</option>
+        </select>
+      </label>
+      <label>Сортировка<select id="sort">
+          <option value="updated">Сначала новые изменения</option>
+          <option value="created">Сначала новые заметки</option>
+          <option value="title">По названию</option>
+          <option value="dueDate">По сроку</option>
+          <option value="priority">По приоритету</option>
+        </select>
+      </label>
+    </div>
+    <div class="list-heading">
+      <h2>Список заметок</h2>
+      <span id="count">
+      </span>
+    </div>
+    <p id="message" role="status" aria-live="polite">
+    </p>
+    <div id="list" class="grid">
+    </div>
+    <p id="empty" class="empty" hidden>Нет заметок для отображения.</p>
+  </main>
+  <dialog id="dialog">
+    <form id="form">
+      <div class="dialog-head">
+        <h2 id="form-title">Новая заметка</h2>
+        <button type="button" id="close" aria-label="Закрыть">✕</button>
+      </div>
+      <label>Название <span>*</span>
+        <input id="title" maxlength="120" required placeholder="Например, идеи для проекта">
+      </label>
+      <label>Категория<input id="category" maxlength="40" placeholder="Например, учёба">
+      </label>
+      <div class="attributes">
+        <label>Срок выполнения<input type="date" id="dueDate" max="9999-12-31">
+        </label>
+        <label>Приоритет<select id="priority">
+            <option>Средний</option>
+            <option>Высокий</option>
+            <option>Низкий</option>
+          </select>
+        </label>
+        <label>Статус<select id="status">
+            <option>Запланирована</option>
+            <option>В работе</option>
+            <option>Завершена</option>
+          </select>
+        </label>
+      </div>
+      <label>Описание<textarea id="content" maxlength="10000" rows="4" placeholder="Запишите что-нибудь важное">
+</textarea>
+      </label>
+      <p id="error" role="alert">
+      </p>
+      <div class="actions">
+        <button type="button" id="cancel">Отмена</button>
+        <button class="primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="note-template">
+    <article class="card">
+      <h3>
+      </h3>
+      <p class="meta">
+        <span class="category">
+        </span> <time>
+        </time>
+      </p>
+      <div class="details">
+        <strong>
+        </strong> <span>
+        </span>
+      </div>
+      <p class="body">
+      </p>
+      <div class="card-footer">
+        <button type="button" class="edit">Изменить</button>
+        <button type="button" class="delete">Удалить</button>
+      </div>
+    </article>
+  </template>
+</body>
+
+</html>

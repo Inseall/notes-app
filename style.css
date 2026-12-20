@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f5f7;
+  color: #242d36;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+header,
+main {
+  width: min(850px, calc(100% - 32px));
+  margin: auto;
+}
+
+header,
+.list-heading,
+.dialog-head,
+.actions,
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header,
+.list-heading,
+.dialog-head {
+  justify-content: space-between;
+}
+
+header {
+  padding: 28px 0 18px;
+}
+
+main {
+  padding-bottom: 30px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 19px;
+}
+
+h3 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.toolbar,
+.card,
+.empty,
+dialog {
+  background: white;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+label {
+  display: block;
+  min-width: 0;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #aeb9c4;
+  border-radius: 4px;
+  padding: 7px 10px;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #edf2f6;
+}
+
+.primary {
+  background: #235b83;
+  color: white;
+  border-color: #235b83;
+}
+
+.primary:hover {
+  background: #194664;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid #235b83;
+  outline-offset: 2px;
+}
+
+.list-heading {
+  margin: 22px 0 10px;
+}
+
+.grid {
+  display: grid;
+  gap: 10px;
+}
+
+.meta,
+#count {
+  font-size: 13px;
+  color: #515f6c;
+}
+
+.meta {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.meta time {
+  margin-left: 8px;
+}
+
+.body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 12px;
+}
+
+.empty {
+  color: #515f6c;
+}
+
+#message,
+#error {
+  color: #a32132;
+}
+
+#message:empty,
+#error:empty {
+  display: none;
+}
+
+dialog {
+  width: min(640px, calc(100% - 32px));
+}
+
+dialog::backdrop {
+  background: #20283166;
+}
+
+form label {
+  margin: 12px 0;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.details {
+  font-size: 14px;
+}
+
+.details strong {
+  padding: 2px 6px;
+  background: #def0e6;
+  color: #205537;
+}
+
+[data-priority="Средний"] strong {
+  background: #fff0cd;
+  color: #704605;
+}
+
+[data-priority="Высокий"] strong {
+  background: #fee0dc;
+  color: #86221b;
+}
+
+.overdue {
+  border-left: 4px solid #b42318;
+}
+
+.overdue .details span {
+  color: #a32121;
+  font-weight: bold;
+}
+
+@media (max-width: 620px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  .toolbar,
+  .attributes {
+    grid-template-columns: 1fr;
+  }
+}
